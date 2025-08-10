@@ -2,6 +2,7 @@
 <html>
 <head>
 <style>
+  
 .container {
   position: fixed;
 }
@@ -26,7 +27,7 @@ img {
   position: absolute;
   width: 100px;
   height: 100px;
-  bottom: 820px;
+  bottom: 630px;
   left: 350px;
   z-index: 2;
   transform: scale(-1, 1) rotate(-45deg) ;
@@ -37,8 +38,8 @@ img {
   position: absolute;
   width: 100px;
   height: 100px;
-  bottom: 530px;
-  left: 660px;
+  bottom: 310px;
+  left: 650px;
   z-index: 2;
   transform: rotate(45deg);
   opacity: 0;
@@ -48,8 +49,8 @@ img {
   position: absolute;
   width: 100px;
   height: 100px;
-  bottom: 530px;
-  left: 660px;
+  bottom: 310px;
+  left: 650px;
   z-index: 2;
   transform: scale(1, -1) rotate(45deg);
   opacity: 0;
@@ -59,7 +60,7 @@ img {
   position: absolute;
   width: 100px;
   height: 100px;
-  bottom: 230px;
+  bottom: 25px;
   left: 350px;
   z-index: 2;
   transform: rotate(135deg);
@@ -70,7 +71,7 @@ img {
   position: absolute;
   width: 100px;
   height: 100px;
-  bottom: 230px;
+  bottom: 25px;
   left: 350px;
   z-index: 2;
   transform: scale(1, -1) rotate(135deg);
@@ -81,8 +82,8 @@ img {
   position: absolute;
   width: 100px;
   height: 100px;
-  bottom: 530px;
-  left: 50px;
+  bottom: 310px;
+  left: 40px;
   z-index: 2;
   transform: rotate(225deg);
   opacity: 0;
@@ -92,28 +93,47 @@ img {
   position: absolute;
   width: 100px;
   height: 100px;
-  bottom: 520px;
-  left: 50px;
+  bottom: 310px;
+  left: 40px;
   z-index: 2;
   transform: scale(1, -1) rotate(225deg);
   opacity: 0;
 }
 
+.button{
+  position: absolute;
+  top: 660px;
+  left: 10px;
+  z-index: 10;
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  background-color: #008CBA;
+}
+
 </style>
 
 </head>
-<body>
+<body style="background-color:#2D3748">
+
+
 
 <div class="container">
   <img src="m8p1_bg.png" alt="Cinque Terre" width="1000" height="300">
-  <img class="north_clone" src="knife.png"></div>
-  <img class="north_clone_reflected" src="knife.png"></div>
-  <img class="east_clone" src="knife.png"></div>
-  <img class="east_clone_reflected" src="knife.png"></div>
-  <img class="south_clone" src="knife.png"></div>
-  <img class="south_clone_reflected" src="knife.png"></div>
-  <img class="west_clone" src="knife.png"></div>
-  <img class="west_clone_reflected" src="knife.png"></div>
+  <img class="north_clone" src="knife.png">
+  <img class="north_clone_reflected" src="knife.png">
+  <img class="east_clone" src="knife.png">
+  <img class="east_clone_reflected" src="knife.png">
+  <img class="south_clone" src="knife.png">
+  <img class="south_clone_reflected" src="knife.png">
+  <img class="west_clone" src="knife.png">
+  <img class="west_clone_reflected" src="knife.png">
 </div>
 
 <script>
@@ -127,33 +147,50 @@ const delays = [1000, 2000, 3000, 4000]
 const cardinals = [".north_clone", ".east_clone", ".south_clone", ".west_clone"]
 const cardinals_reflected = [".north_clone_reflected", ".east_clone_reflected", ".south_clone_reflected", ".west_clone_reflected"]
 
-let clone_start = Math.floor(Math.random()*4);
-let clone_order = Math.floor(Math.random()*2);
-let current_clone;
 
-for (let i = 0; i < clones.length; i++) {
-  setTimeout(function (){
+function moonlight_sim() {
+  let clone_start = Math.floor(Math.random()*4);
+  let clone_order = Math.floor(Math.random()*2);
+  let current_clone;
 
-  if(clone_order){
-    current_clone = clones[mod(clone_start+i,4)];
-  }else{
-    current_clone = clones[mod(clone_start-i,4)]
+  reset()
+
+  for (let i = 0; i < clones.length; i++) {
+    setTimeout(function (){
+
+    if(clone_order){
+      current_clone = clones[mod(clone_start+i,4)];
+    }else{
+      current_clone = clones[mod(clone_start-i,4)]
+    }
+
+    let reflect_clone = Math.floor(Math.random()*2);
+
+    if(reflect_clone){
+      let curr_class = document.querySelector(cardinals_reflected[current_clone]);
+      curr_class.style.opacity = "1";
+    }else{
+      let curr_class = document.querySelector(cardinals[current_clone]);
+      curr_class.style.opacity = "1";
+    }
+
+    }, delays[i]);
   }
-
-  let reflect_clone = Math.floor(Math.random()*2);
-
-  if(reflect_clone){
-    let curr_class = document.querySelector(cardinals_reflected[current_clone]);
-    curr_class.style.opacity = "1";
-  }else{
-    let curr_class = document.querySelector(cardinals[current_clone]);
-    curr_class.style.opacity = "1";
-  }
-
-  }, delays[i]);
 }
 
+function reset(){
+  for (let i = 0; i < clones.length; i++) {
+    document.querySelector(cardinals[i]).style.opacity = "0";
+    document.querySelector(cardinals_reflected[i]).style.opacity = "0";
+  }
+}
+
+moonlight_sim()
+
 </script>
+
+
+<button class="button" type="button" onclick="moonlight_sim()">Reset</button>
 
 </body>
 </html>
